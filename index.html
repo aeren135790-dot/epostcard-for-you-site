@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ePostCard For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Noto Sans Myanmar', sans-serif;
+      background-color: #eef6ff;
+      background-image:
+        linear-gradient(to right, rgba(120, 170, 235, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(120, 170, 235, 0.22) 1px, transparent 1px);
+      background-size: 28px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .caption-pill {
+      background: #1a2b4c;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22);
+      margin-bottom: 14px;
+      max-width: 92vw;
+      z-index: 20;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: 0 18px 45px rgba(28, 63, 117, 0.14);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .sticker {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 16px;
+      border-radius: 22px;
+      background: #f4f8ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.15);
+    }
+
+    h1 {
+      font-size: 20px;
+      color: #16325b;
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .bubble {
+      display: inline-block;
+      background: #fff;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 76px;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.3);
+    }
+
+    #noBtn {
+      background: #3b82f6;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(59, 130, 246, 0.22);
+    }
+
+    .envelope-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      z-index: 15;
+      animation: dropIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-90px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .envelope {
+      width: 250px;
+      height: 160px;
+      background: #172b54;
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 20px 40px rgba(23, 43, 84, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 125px solid transparent;
+      border-right: 125px solid transparent;
+      border-top: 86px solid #233f78;
+    }
+
+    .seal {
+      position: relative;
+      z-index: 2;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde68a, #d97706);
+      color: #451a03;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      margin-top: 22px;
+    }
+
+    .letter {
+      display: none;
+      width: 100%;
+      max-width: 390px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #fffdf7 0px,
+        #fffdf7 31px,
+        #dbeafe 32px
+      );
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+      transform: rotate(-1deg);
+      z-index: 20;
+    }
+
+    .letter h2 { color: #172b54; margin-bottom: 12px; font-size: 20px; }
+    .letter p { color: #1e293b; line-height: 1.9; font-size: 15px; white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <div class="caption-pill" id="caption">No နှိပ်လိုက်ရင် Yes ပြောင်းသွားရော 🤣</div>
+
+  <div class="card" id="card">
+    <div class="sticker" id="sticker">🐱</div>
+    <div class="bubble" id="bubble">မကောက်ပါနဲ့တော့</div>
+    <h1 id="question">စိတ်ကောက်ပြေပါတော့နော်... 💙</h1>
+    <div class="actions">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <div class="envelope-wrap" id="envelopeWrap">
+    <div class="envelope" id="envelope" title="ဖွင့်ကြည့်ရန် နှိပ်ပါ">
+      <div class="seal">A</div>
+    </div>
+    <div class="bubble">ePostCard For You ✨ (နှိပ်ဖွင့်ပါ)</div>
+  </div>
+
+  <div class="letter" id="letter">
+    <h2>အချစ်ကလေးရေ 💙</h2>
+    <p>စိတ်ကောက်ပြေသွားတဲ့အတွက် အရမ်းပျော်ပါတယ်။
+နောက်လည်း အမြဲတမ်း အတူတူ ချစ်သွားကြမယ်နော်။</p>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const caption = document.getElementById('caption');
+    const bubble = document.getElementById('bubble');
+    const question = document.getElementById('question');
+    const sticker = document.getElementById('sticker');
+    const card = document.getElementById('card');
+    const envelopeWrap = document.getElementById('envelopeWrap');
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+
+    let step = 1;
+    let noClicks = 0;
+    let yesScale = 1;
+
+    const dodgeBubbles = [
+      'ပိစိလေးတောင် မပြေဘူးလား',
+      'စိတ်ဆိုးနဲ့တော့နော်',
+      'မကောက်ပါနဲ့တော့',
+      'စိတ်ကောက်ပြေလိုက်ပါတော့'
+    ];
+
+    function showEnvelope() {
+      card.style.display = 'none';
+      caption.textContent = 'စာအိတ်လေးကျလာပြီ ဖွင့်ကြည့်ပြီး စိတ်ဆိုးပြေပါတော့နော် ဘေဘီ ✨';
+      envelopeWrap.style.display = 'flex';
+    }
+
+    noBtn.addEventListener('click', () => {
+      if (step === 1) {
+        noBtn.textContent = 'Yes';
+        bubble.textContent = 'မကောက်ပါနဲ့တော့';
+        caption.textContent = 'No နှိပ်လိုက်ရင် Yes ပြောင်းသွားရော 🤣';
+        step = 2;
+        return;
+      }
+
+      if (step === 2) {
+        noClicks++;
+        question.textContent = 'တကယ်ပြေသွားပြီလား ဟီဟိ... 🥺';
+        sticker.textContent = '😿';
+        bubble.textContent = dodgeBubbles[noClicks % dodgeBubbles.length];
+        caption.textContent = 'No နှိပ်မရအောင် ထွက်ပြေးနေပြီ 🏃💨';
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = Math.random() * (window.innerWidth - 110) + 'px';
+        noBtn.style.top = Math.random() * (window.innerHeight - 90) + 'px';
+
+        if (noClicks >= 3) {
+          step = 3;
+          noClicks = 0;
+          noBtn.style.position = 'static';
+          noBtn.textContent = 'No';
+          question.textContent = 'အရင်လိုအများကြီးပြန်ချစ်ပေးနော် စိတ်မကောက်နဲ့တော့ 💙';
+          sticker.textContent = '🥰';
+        }
+        return;
+      }
+
+      if (step === 3) {
+        noClicks++;
+        yesScale = Math.min(2.2, yesScale + 0.35);
+        yesBtn.style.transform = `scale(${yesScale})`;
+        caption.textContent = 'No နှိပ်လေ Yes က ကြီးလာလေ 💙';
+        bubble.textContent = 'မကောက်ပါနဲ့တော့';
+        if (noClicks >= 3) {
+          noBtn.style.display = 'none';
+        }
+      }
+    });
+
+    yesBtn.addEventListener('click', showEnvelope);
+    noBtn.addEventListener('mouseover', () => {
+      if (step === 2) {
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = Math.random() * (window.innerWidth - 110) + 'px';
+        noBtn.style.top = Math.random() * (window.innerHeight - 90) + 'px';
+      }
+    });
+
+    envelope.addEventListener('click', () => {
+      envelopeWrap.style.display = 'none';
+      caption.style.display = 'none';
+      letter.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
